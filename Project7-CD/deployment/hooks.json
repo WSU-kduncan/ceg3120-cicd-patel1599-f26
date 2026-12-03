@@ -1,0 +1,59 @@
+[
+  {
+    "id": "refresh-container",
+    "execute-command": "/home/ubuntu/ceg3120-cicd-patel1599-f26/Project7-CD/deployment/refresh.sh",
+    "response-message": "Refreshing Docker container.",
+    "trigger-rule": {
+      "and": [
+        {
+          "match":
+          {
+            "type": "payload-hmac-sha256",
+            "secret": "WSU-CD-Project7-Webhook-2026-Patel-82xK9mQ7",
+            "parameter":
+            {
+              "source": "header",
+              "name": "X-Hub-Signature-256"
+            }
+          }
+        },
+        {
+          "match":
+          {
+            "type": "value",
+            "value": "workflow_run",
+            "parameter":
+            {
+              "source": "header",
+              "name": "X-GitHub-Event"
+            }
+          }
+        },
+        {
+          "match":
+          {
+            "type": "value",
+            "value": "completed",
+            "parameter":
+            {
+              "source": "payload",
+              "name": "action"
+            }
+          }
+        },
+        {
+          "match":
+          {
+            "type": "value",
+            "value": "success",
+            "parameter":
+            {
+              "source": "payload",
+              "name": "workflow_run.conclusion"
+            }
+          }
+        }
+      ]
+    }
+  }
+]

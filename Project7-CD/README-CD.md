@@ -17,7 +17,7 @@
     4. `sudo systemctl start docker`
     5. `sudo systemctl enable docker`
 - Everytime we want to run docker we have to use sudo, since our user isn't added to the docker group. 
-- run `sudo usermod -aG docker ubuntu`
+- Add ubuntu to docker `sudo usermod -aG docker ubuntu`
 
 #### Testing on EC2 Instance
 - Pulling a docker image: `docker pull apatel1406/aws-lb:latest`
