@@ -51,7 +51,7 @@
 - Start the service using `sudo systemctl start webhook`
 - You can see logs by running `sudo journalctl -u webhook -f`
 - We can also run docker ps to see the runnning containers. 
-- [Webhook Service File](deployment/refresh.sh)
+- [Webhook Servi3ce File](deployment/refresh.sh)
 
 #### Links Used
 1. [Webhook Service](https://sixohthree.com/blog/2025/webhooks-as-systemd-service/)
@@ -87,3 +87,18 @@
 #### Links Used
 1. [DockerHub Webhooks](https://docs.docker.com/docker-hub/repos/manage/webhooks/)
 2. [GitHub Webhooks](https://docs.github.com/en/webhooks/using-webhooks/creating-webhooks)
+
+### Part 4
+#### Continuous Deployment Project Overview
+- The goal of this projct is to update the website running on AWS when a new docker image is pushed to Dockerhub
+- Tools Used:
+    - Github and Github Actions: Stores project and builds/pushes the docker image to dockerhub
+    - DockerHub: Stores the image
+    - AWS: Hosts the website and runs the container
+    - Webhook: Works when a workflow is completed.
+- Project Diagram
+    - ![FlowChart](images/Flowmap.png)
+    - Website Used [Lucid Charts](https://lucid.app/)
+#### Testing and Proof
+- 1. Instance and Security Group
+    - 
