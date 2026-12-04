@@ -9,7 +9,7 @@
           "match":
           {
             "type": "payload-hmac-sha256",
-            "secret": "WSU-CD-Project7-Webhook-2026-Patel-82xK9mQ7",
+            "secret": "Akshar Patel CICD Project 7",
             "parameter":
             {
               "source": "header",
