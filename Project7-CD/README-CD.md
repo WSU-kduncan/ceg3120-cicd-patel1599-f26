@@ -61,3 +61,29 @@
 5. [Webhook commands](https://github.com/adnanh/webhook/blob/master/docs/Webhook-Parameters.md)
 6. [Tutorial For Github Webhooks](https://www.youtube.com/watch?v=C_b773aUjpc)
     - This one uses a pre-configured api but it helps understand how to start off. 
+
+### Part 3
+#### Configuring a GitHub Webhook
+1. The first step is to go on Github > Repo Settings > webhooks
+2. Create a new webhook using the IP address, port 9000 and Hook ID found in the config file. 
+3. Uses this URL `http://184.197.12.161:9000/hooks/refresh-container`
+4. Enter the same shared secret on the config file
+5. Select it so only so when a workflow is triggered the event will run. 
+- I selected a workflow_run so it sends a payload evverytime the Github actions workflow finishes.
+- I chose the workflow instead of push because I need the docker image to finish building before the EC2 pulls it. 
+- Verifying: 
+    - On Github go to Webhooks again and you should see a successful run
+    - You can see logs by running `sudo journalctl -u webhook -f`
+    - Can also make a change to your application and have the trigger the workflow and see if your changes got pushed to the docker image. 
+
+#### GitHub Webhooks vs. DockerHub Webhooks
+- Github
+    - A Github Webhook sends a payload when a Github event occurs
+    - The server verifies by comparing the secret in your hooks.json file and the secret on your github
+- Docker 
+    - Docker sends a payload when a new image is pushed to a Docker repo
+- I would use GitHub Webhook for this project because GitHub Actions already builds and pushes the Docker image. The workflow_run event lets the EC2 instance wait until the workflow finishes successfully before pulling the latest image.
+
+#### Links Used
+1. [DockerHub Webhooks](https://docs.docker.com/docker-hub/repos/manage/webhooks/)
+2. [GitHub Webhooks](https://docs.github.com/en/webhooks/using-webhooks/creating-webhooks)
