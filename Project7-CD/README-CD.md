@@ -32,5 +32,32 @@
 
 ### Part 2
 #### Configuring a webhook Listener on EC2 Instance
+- Install using `sudo apt-get install webhook`
+- Can see installation by running `which webhook`
+- Created a webhook definition file called hooks.json
+- Once the file is made, go on github and go to Webhooks in setting, then file out the URL to match the IP that we are using, the ID and the secret listed in the hooks file. `http://184.197.12.161:9000/hooks/refresh-container`
+1. The hook activates when a github workflow is initiated, `git tag v1.2.0`, then `git push origin v1.2.0` 
+    - This part must be followed as the hook and service files will not start. 
+2. It checks and makes sure that the secret stored on github matches the secret encrypted on the file. 
+3. It also checks if the workflow is completed.
+4. Finally it runs the refresh script to pull a new docker image. 
+- You can see logs by running `sudo journalctl -u webhook -f`
+- We can also run docker ps to see the runnning containers. 
+- [hooks.json](deployment/hooks.json)
+
 #### Configure a webhook Service on EC2 Instance
+- The webhook service runs from the ubuntu user and starts the listerer file on port 9000
+- Enable the service using `sudo systemctl enable webhook`
+- Start the service using `sudo systemctl start webhook`
+- You can see logs by running `sudo journalctl -u webhook -f`
+- We can also run docker ps to see the runnning containers. 
+- [Webhook Service File](deployment/refresh.sh)
+
 #### Links Used
+1. [Webhook Service](https://sixohthree.com/blog/2025/webhooks-as-systemd-service/)
+2. [CI/CD with Wehbooks](https://hub.analythium.io/docs/shinyproxy-webhook/)
+3. [Hook File examples](https://github.com/adnanh/webhook/blob/master/docs/Hook-Examples.md)
+4. [Hook Properties](https://github.com/adnanh/webhook/blob/master/docs/Hook-Definition.md)
+5. [Webhook commands](https://github.com/adnanh/webhook/blob/master/docs/Webhook-Parameters.md)
+6. [Tutorial For Github Webhooks](https://www.youtube.com/watch?v=C_b773aUjpc)
+    - This one uses a pre-configured api but it helps understand how to start off. 
