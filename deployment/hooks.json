@@ -1,7 +1,7 @@
 [
   {
     "id": "refresh-container",
-    "execute-command": "/home/ubuntu/ceg3120-cicd-patel1599-f26/Project7-CD/deployment/refresh.sh",
+    "execute-command": "/home/ubuntu/ceg3120-cicd-patel1599-f26/deployment/refresh.sh",
     "response-message": "Refreshing Docker container.",
     "trigger-rule": {
       "and": [
